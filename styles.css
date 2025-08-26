@@ -1,0 +1,733 @@
+/* Custom CSS for Cybersecurity Roadmap */
+/* This file contains custom styles that complement Tailwind CSS */
+
+/* Custom Properties */
+:root {
+    --primary: #3b82f6;
+    --secondary: #10b981;
+    --accent: #f59e0b;
+    --dark: #1f2937;
+    --dark-card: #374151;
+}
+
+/* Enhanced Custom Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(30px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+@keyframes bounceIn {
+    0% { 
+        opacity: 0; 
+        transform: scale(0.3); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1.05); 
+    }
+    70% { 
+        transform: scale(0.9); 
+    }
+    100% { 
+        opacity: 1; 
+        transform: scale(1); 
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200px 0;
+    }
+    100% {
+        background-position: calc(200px + 100%) 0;
+    }
+}
+
+/* Background Pattern */
+.bg-grid-pattern {
+    background-image: 
+        linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+}
+
+/* Enhanced Navigation Styles */
+.nav-link {
+    @apply text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary transition-all duration-200 font-medium relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+.mobile-nav-link {
+    @apply block px-4 py-2 text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-primary hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-200 rounded-lg;
+}
+
+/* Enhanced Button Styles */
+.btn-primary {
+    @apply bg-primary hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl relative overflow-hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.btn-secondary {
+    @apply bg-secondary hover:bg-green-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+}
+
+.btn-white {
+    @apply bg-white hover:bg-gray-100 text-primary font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl;
+}
+
+.btn-outline-white {
+    @apply border-2 border-white text-white hover:bg-white hover:text-primary font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105;
+}
+
+/* Enhanced Stat Cards */
+.stat-card {
+    @apply bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 relative overflow-hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover::before {
+    transform: scaleX(1);
+}
+
+.stat-icon {
+    @apply w-16 h-16 rounded-full flex items-center justify-center text-2xl mb-4 transition-transform duration-300;
+}
+
+.stat-card:hover .stat-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.stat-content {
+    @apply text-center;
+}
+
+.stat-number {
+    @apply text-3xl font-bold text-gray-900 dark:text-white mb-1 transition-colors duration-300;
+}
+
+.stat-label {
+    @apply text-gray-600 dark:text-gray-400 font-medium;
+}
+
+/* Enhanced Roadmap Stages */
+.roadmap-stage {
+    @apply bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-xl border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:shadow-2xl;
+}
+
+.roadmap-stage:hover {
+    transform: translateY(-2px);
+}
+
+.stage-header {
+    @apply text-center mb-8;
+}
+
+.stage-badge {
+    @apply inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4 transition-all duration-300;
+}
+
+.stage-badge.beginner {
+    @apply bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400;
+}
+
+.stage-badge.intermediate {
+    @apply bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400;
+}
+
+.stage-badge.advanced {
+    @apply bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400;
+}
+
+.stage-title {
+    @apply text-2xl font-bold text-gray-900 dark:text-white mb-3;
+}
+
+.stage-description {
+    @apply text-lg text-gray-600 dark:text-gray-300 max-w-3xl mx-auto;
+}
+
+.topics-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+/* Enhanced Topic Cards */
+.topic-card {
+    @apply bg-gray-50 dark:bg-gray-700 rounded-xl p-6 hover:shadow-lg transition-all duration-300 cursor-pointer relative overflow-hidden group;
+}
+
+.topic-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(16, 185, 129, 0.1));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.topic-card:hover::before {
+    opacity: 1;
+}
+
+.topic-card:hover {
+    @apply bg-white dark:bg-gray-600;
+    transform: translateY(-4px) scale(1.02);
+}
+
+.topic-icon {
+    @apply w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center text-xl mb-4 transition-all duration-300 group-hover:scale-110;
+}
+
+.topic-card:hover .topic-icon {
+    @apply bg-primary/20;
+}
+
+.topic-card h4 {
+    @apply font-semibold text-gray-900 dark:text-white mb-2 transition-colors duration-300;
+}
+
+.topic-card p {
+    @apply text-sm text-gray-600 dark:text-gray-400 mb-4;
+}
+
+.topic-resources {
+    @apply flex flex-wrap gap-2;
+}
+
+.resource-tag {
+    @apply px-2 py-1 bg-primary/10 text-primary text-xs rounded-md font-medium transition-all duration-200 hover:bg-primary/20 hover:scale-105;
+}
+
+/* Enhanced Resource Categories */
+.resource-category {
+    @apply bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1;
+}
+
+.category-header {
+    @apply flex items-center space-x-3 mb-6;
+}
+
+.category-icon {
+    @apply w-12 h-12 rounded-lg flex items-center justify-center text-xl transition-transform duration-300;
+}
+
+.resource-category:hover .category-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.resource-category h3 {
+    @apply text-xl font-semibold text-gray-900 dark:text-white;
+}
+
+.resource-list {
+    @apply space-y-3;
+}
+
+.resource-item {
+    @apply block p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 border border-transparent hover:border-gray-200 dark:hover:border-gray-600;
+}
+
+.resource-name {
+    @apply block font-medium text-gray-900 dark:text-white;
+}
+
+.resource-type {
+    @apply block text-sm text-gray-600 dark:text-gray-400;
+}
+
+/* Enhanced Certification Categories */
+.cert-category {
+    @apply bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg transition-all duration-300 hover:shadow-xl;
+}
+
+.cert-header {
+    @apply mb-6;
+}
+
+.cert-header h3 {
+    @apply text-xl font-semibold text-gray-900 dark:text-white mb-2;
+}
+
+.cert-header p {
+    @apply text-gray-600 dark:text-gray-400;
+}
+
+.cert-list {
+    @apply space-y-4;
+}
+
+.cert-item {
+    @apply flex justify-between items-start p-4 bg-gray-50 dark:bg-gray-700 rounded-lg transition-all duration-200 hover:shadow-md hover:bg-gray-100 dark:hover:bg-gray-600;
+}
+
+.cert-info h4 {
+    @apply font-semibold text-gray-900 dark:text-white;
+}
+
+.cert-info p {
+    @apply text-sm text-gray-600 dark:text-gray-400;
+}
+
+.cert-details {
+    @apply text-right;
+}
+
+.cert-cost {
+    @apply block font-semibold text-primary;
+}
+
+.cert-duration {
+    @apply block text-sm text-gray-600 dark:text-gray-400;
+}
+
+/* Enhanced Tool Categories */
+.tool-category {
+    @apply bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg transition-all duration-300 hover:shadow-xl;
+}
+
+.tool-category-title {
+    @apply text-lg font-semibold text-gray-900 dark:text-white mb-4;
+}
+
+.tool-list {
+    @apply space-y-3;
+}
+
+.tool-item {
+    @apply flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition-all duration-200 hover:shadow-md;
+}
+
+.tool-icon {
+    @apply w-10 h-10 bg-primary/10 text-primary rounded-lg flex items-center justify-center transition-all duration-300;
+}
+
+.tool-item:hover .tool-icon {
+    @apply bg-primary/20;
+    transform: scale(1.1);
+}
+
+.tool-info h4 {
+    @apply font-medium text-gray-900 dark:text-white;
+}
+
+.tool-info p {
+    @apply text-sm text-gray-600 dark:text-gray-400;
+}
+
+/* Enhanced Search Modal */
+#searchModal {
+    backdrop-filter: blur(4px);
+}
+
+#searchInput {
+    @apply w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-gray-700 dark:text-white transition-all duration-200;
+}
+
+#searchInput:focus {
+    transform: scale(1.02);
+}
+
+#searchResults {
+    @apply space-y-2;
+}
+
+/* Enhanced Search Results */
+.search-result-item {
+    @apply p-4 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg cursor-pointer transition-all duration-200 border border-transparent hover:border-gray-200 dark:hover:border-gray-600;
+}
+
+.search-result-item:hover {
+    transform: translateX(4px);
+}
+
+.search-result-icon {
+    @apply w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0 transition-transform duration-200;
+}
+
+.search-result-item:hover .search-result-icon {
+    transform: scale(1.1);
+}
+
+/* Progress Tracking */
+.progress-tracker {
+    @apply fixed bottom-6 right-6 bg-white dark:bg-gray-800 rounded-full p-4 shadow-xl border border-gray-200 dark:border-gray-700 transition-all duration-300 hover:shadow-2xl;
+}
+
+.progress-tracker:hover {
+    transform: scale(1.05);
+}
+
+.progress-circle {
+    @apply w-16 h-16 rounded-full border-4 border-gray-200 dark:border-gray-600 relative;
+}
+
+.progress-fill {
+    @apply absolute inset-0 rounded-full border-4 border-primary border-t-transparent;
+    transform: rotate(-90deg);
+    transition: all 0.5s ease;
+}
+
+.progress-text {
+    @apply absolute inset-0 flex items-center justify-center text-xs font-semibold text-gray-700 dark:text-gray-300;
+}
+
+/* Enhanced Interactive Elements */
+.topic-card:hover .topic-icon {
+    @apply bg-primary/20;
+    transform: scale(1.1) rotate(5deg);
+}
+
+.resource-item:hover .resource-name {
+    @apply text-primary;
+}
+
+.cert-item:hover {
+    @apply shadow-md;
+    transform: translateY(-2px);
+}
+
+.tool-item:hover .tool-icon {
+    @apply bg-primary/20;
+    transform: scale(1.1);
+}
+
+/* Enhanced Hover Effects */
+.topic-card:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.resource-category:hover {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Loading States */
+.loading {
+    @apply opacity-50 pointer-events-none;
+}
+
+.loading::after {
+    content: '';
+    @apply absolute inset-0 bg-gray-200 dark:bg-gray-700 rounded animate-pulse;
+}
+
+/* Enhanced Toast Notifications */
+.toast {
+    @apply fixed top-4 right-4 bg-white dark:bg-gray-800 border rounded-lg shadow-lg p-4 z-50;
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Enhanced Mobile Menu Animation */
+#mobileMenu:not(.hidden) {
+    animation: slideDown 0.3s ease-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-600 rounded-full transition-colors duration-200;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-500;
+}
+
+/* Print Styles */
+@media print {
+    .nav,
+    .mobile-menu,
+    .search-modal,
+    .progress-tracker,
+    .toast {
+        display: none !important;
+    }
+    
+    body {
+        @apply text-black bg-white;
+    }
+    
+    .roadmap-stage {
+        @apply border border-gray-300 shadow-none;
+    }
+}
+
+/* Accessibility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .topic-card,
+    .resource-category,
+    .cert-category,
+    .tool-category {
+        @apply border-2 border-gray-900 dark:border-white;
+    }
+    
+    .btn-primary,
+    .btn-secondary {
+        @apply border-2 border-current;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .topic-card:hover,
+    .resource-item:hover,
+    .cert-item:hover,
+    .tool-item:hover {
+        transform: none;
+    }
+}
+
+/* Enhanced Focus States */
+button:focus,
+a:focus,
+input:focus,
+select:focus {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+}
+
+/* Shimmer Effect for Loading */
+.shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* Pulse Animation for Notifications */
+.pulse-notification {
+    animation: pulse 2s infinite;
+}
+
+/* Enhanced Card Hover Effects */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Gradient Text Effects */
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Enhanced Border Effects */
+.border-gradient {
+    border: 2px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+    .topics-grid {
+        @apply grid-cols-1 md:grid-cols-2;
+    }
+    
+    .roadmap-stage {
+        @apply p-6;
+    }
+    
+    .stage-title {
+        @apply text-xl;
+    }
+    
+    .stage-description {
+        @apply text-base;
+    }
+    
+    .progress-tracker {
+        @apply bottom-4 right-4;
+    }
+}
+
+@media (max-width: 640px) {
+    .topics-grid {
+        @apply grid-cols-1;
+    }
+    
+    .stat-card {
+        @apply p-4;
+    }
+    
+    .stat-number {
+        @apply text-2xl;
+    }
+    
+    .btn-primary,
+    .btn-secondary,
+    .btn-white,
+    .btn-outline-white {
+        @apply py-2 px-4 text-sm;
+    }
+}
+
+/* Dark Mode Enhancements */
+.dark .topic-card:hover {
+    @apply bg-gray-600;
+}
+
+.dark .resource-item:hover {
+    @apply bg-gray-700;
+}
+
+.dark .cert-item:hover {
+    @apply bg-gray-600;
+}
+
+.dark .tool-item:hover {
+    @apply bg-gray-700;
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Enhanced Loading States */
+.loading-skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+/* Focus Visible for Better Accessibility */
+.focus-visible:focus {
+    @apply outline-none ring-2 ring-primary ring-offset-2;
+}
+
+/* Enhanced Transitions */
+.transition-enhanced {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Hover Scale Effects */
+.hover-scale {
+    transition: transform 0.2s ease;
+}
+
+.hover-scale:hover {
+    transform: scale(1.05);
+}
+
+/* Enhanced Shadow Effects */
+.shadow-enhanced {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.shadow-enhanced:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}

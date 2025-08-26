@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Roadmap - Professional Learning Path</title>
+    <meta name="description" content="Master cybersecurity with our comprehensive roadmap. From beginner to expert - structured learning paths, resources, and certifications for every specialization.">
+    <meta name="keywords" content="cybersecurity, roadmap, learning path, security training, ethical hacking, penetration testing, security analysis">
+    <meta name="author" content="Cybersecurity Roadmap">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#10b981',
+                        accent: '#f59e0b',
+                        dark: '#1f2937',
+                        'dark-card': '#374151'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                        'bounce-in': 'bounceIn 0.6s ease-out'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-700 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        CyberSec Roadmap
+                    </span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#roadmap" class="nav-link">Roadmap</a>
+                    <a href="#resources" class="nav-link">Resources</a>
+                    <a href="#certifications" class="nav-link">Certifications</a>
+                    <a href="#tools" class="nav-link">Tools</a>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex items-center space-x-4">
+                    <button id="searchBtn" class="p-2 text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button id="themeToggle" class="p-2 text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button id="mobileMenuBtn" class="md:hidden p-2 text-gray-600 dark:text-gray-400 hover:text-primary transition-colors">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700">
+            <div class="px-4 py-2 space-y-1">
+                <a href="#home" class="mobile-nav-link">Home</a>
+                <a href="#roadmap" class="mobile-nav-link">Roadmap</a>
+                <a href="#resources" class="mobile-nav-link">Resources</a>
+                <a href="#certifications" class="mobile-nav-link">Certifications</a>
+                <a href="#tools" class="mobile-nav-link">Tools</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Modal -->
+    <div id="searchModal" class="fixed inset-0 bg-black/50 z-50 hidden">
+        <div class="flex items-start justify-center pt-20 px-4">
+            <div class="bg-white dark:bg-gray-800 rounded-lg shadow-xl w-full max-w-2xl">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold">Search Resources</h3>
+                        <button id="closeSearch" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Search Input -->
+                    <div class="mb-4">
+                        <input type="text" id="searchInput" placeholder="Search for topics, tools, or resources..." 
+                               class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent dark:bg-gray-700 dark:text-white transition-all duration-200">
+                        <div class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                            Press <kbd class="px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded text-xs">Ctrl + K</kbd> to open search
+                        </div>
+                    </div>
+                    
+                    <!-- Search Results -->
+                    <div id="searchResults" class="mt-4 max-h-96 overflow-y-auto">
+                        <!-- Search suggestions and results will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <section id="home" class="relative bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900 py-20 lg:py-32">
+            <div class="absolute inset-0 bg-grid-pattern opacity-5"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="text-center">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent animate-fade-in">
+                        Master Cybersecurity
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto animate-slide-up">
+                        Your comprehensive roadmap from beginner to expert. Structured learning paths, hands-on labs, and professional certifications for every cybersecurity specialization.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-bounce-in">
+                        <button onclick="scrollToSection('roadmap')" class="btn-primary">
+                            <i class="fas fa-road mr-2"></i>
+                            Start Learning
+                        </button>
+                        <button onclick="scrollToSection('resources')" class="btn-secondary">
+                            <i class="fas fa-book mr-2"></i>
+                            View Resources
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-16">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">8+</div>
+                            <div class="stat-label">Learning Paths</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">Tools & Resources</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">15+</div>
+                            <div class="stat-label">Certifications</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">Community Support</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap Section -->
+        <section id="roadmap" class="py-20 bg-white dark:bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Your Learning Roadmap</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Follow our structured approach to master cybersecurity. Each stage builds upon the previous one, ensuring solid foundations and progressive skill development.
+                    </p>
+                </div>
+
+                <!-- Roadmap Stages -->
+                <div class="space-y-12">
+                    <!-- Beginner Stage -->
+                    <div class="roadmap-stage" data-stage="beginner">
+                        <div class="stage-header">
+                            <div class="stage-badge beginner">Beginner</div>
+                            <h3 class="stage-title">Foundation & Fundamentals</h3>
+                            <p class="stage-description">Build your cybersecurity foundation with essential concepts, networking basics, and fundamental tools.</p>
+                        </div>
+                        <div class="stage-content">
+                            <div class="topics-grid">
+                                <div class="topic-card" data-topic="networking">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-network-wired"></i>
+                                    </div>
+                                    <h4>Networking Fundamentals</h4>
+                                    <p>TCP/IP, OSI Model, Network Protocols</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">CompTIA Network+</span>
+                                        <span class="resource-tag">Wireshark</span>
+                                    </div>
+                                </div>
+                                <div class="topic-card" data-topic="linux">
+                                    <div class="topic-icon">
+                                        <i class="fab fa-linux"></i>
+                                    </div>
+                                    <h4>Linux Essentials</h4>
+                                    <p>Command Line, File System, Permissions</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">Linux Academy</span>
+                                        <span class="resource-tag">Kali Linux</span>
+                                    </div>
+                                </div>
+                                <div class="topic-card" data-topic="programming">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-code"></i>
+                                    </div>
+                                    <h4>Programming Basics</h4>
+                                    <p>Python, Bash Scripting, Web Technologies</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">Python.org</span>
+                                        <span class="resource-tag">Codecademy</span>
+                                    </div>
+                                </div>
+                                <div class="topic-card" data-topic="security-concepts">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <h4>Security Concepts</h4>
+                                    <p>CIA Triad, Threat Models, Basic Cryptography</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">CompTIA Security+</span>
+                                        <span class="resource-tag">OWASP</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Intermediate Stage -->
+                    <div class="roadmap-stage" data-stage="intermediate">
+                        <div class="stage-header">
+                            <div class="stage-badge intermediate">Intermediate</div>
+                            <h3 class="stage-title">Specialization & Advanced Tools</h3>
+                            <p class="stage-description">Choose your specialization and master advanced tools, techniques, and methodologies.</p>
+                        </div>
+                        <div class="stage-content">
+                            <div class="topics-grid">
+                                <div class="topic-card" data-topic="penetration-testing">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-bug"></i>
+                                    </div>
+                                    <h4>Penetration Testing</h4>
+                                    <p>Vulnerability Assessment, Exploitation, Reporting</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">OSCP</span>
+                                        <span class="resource-tag">Metasploit</span>
+                                    </div>
+                                </div>
+                                <div class="topic-card" data-topic="incident-response">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <h4>Incident Response</h4>
+                                    <p>Detection, Analysis, Containment, Recovery</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">SANS FOR508</span>
+                                        <span class="resource-tag">Splunk</span>
+                                    </div>
+                                </div>
+                                <div class="topic-card" data-topic="forensics">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-search-plus"></i>
+                                    </div>
+                                    <h4>Digital Forensics</h4>
+                                    <p>Evidence Collection, Analysis, Chain of Custody</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">GCFE</span>
+                                        <span class="resource-tag">Autopsy</span>
+                                    </div>
+                                </div>
+                                <div class="topic-card" data-topic="malware-analysis">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-virus-slash"></i>
+                                    </div>
+                                    <h4>Malware Analysis</h4>
+                                    <p>Static Analysis, Dynamic Analysis, Reverse Engineering</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">GREM</span>
+                                        <span class="resource-tag">IDA Pro</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Stage -->
+                    <div class="roadmap-stage" data-stage="advanced">
+                        <div class="stage-header">
+                            <div class="stage-badge advanced">Advanced</div>
+                            <h3 class="stage-title">Expert Level & Leadership</h3>
+                            <p class="stage-description">Master advanced techniques, lead security teams, and contribute to the cybersecurity community.</p>
+                        </div>
+                        <div class="stage-content">
+                            <div class="topics-grid">
+                                <div class="topic-card" data-topic="red-teaming">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-chess-king"></i>
+                                    </div>
+                                    <h4>Red Teaming</h4>
+                                    <p>Advanced Adversary Simulation, Social Engineering</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">CRTO</span>
+                                        <span class="resource-tag">Cobalt Strike</span>
+                                    </div>
+                                </div>
+                                <div class="topic-card" data-topic="threat-hunting">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                    <h4>Threat Hunting</h4>
+                                    <p>Proactive Threat Detection, Intelligence Analysis</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">SANS FOR578</span>
+                                        <span class="resource-tag">MISP</span>
+                                    </div>
+                                </div>
+                                <div class="topic-card" data-topic="security-architecture">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <h4>Security Architecture</h4>
+                                    <p>Zero Trust, Defense in Depth, Risk Management</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">SABSA</span>
+                                        <span class="resource-tag">TOGAF</span>
+                                    </div>
+                                </div>
+                                <div class="topic-card" data-topic="research">
+                                    <div class="topic-icon">
+                                        <i class="fas fa-microscope"></i>
+                                    </div>
+                                    <h4>Security Research</h4>
+                                    <p>Vulnerability Research, Exploit Development</p>
+                                    <div class="topic-resources">
+                                        <span class="resource-tag">Bug Bounty</span>
+                                        <span class="resource-tag">CVE Database</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="py-20 bg-gray-50 dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Learning Resources</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Curated resources to accelerate your cybersecurity journey. From free courses to premium certifications, we've got you covered.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Free Courses -->
+                    <div class="resource-category">
+                        <div class="category-header">
+                            <div class="category-icon bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Free Courses</h3>
+                        </div>
+                        <div class="resource-list">
+                            <a href="https://www.cybrary.it" target="_blank" class="resource-item">
+                                <span class="resource-name">Cybrary</span>
+                                <span class="resource-type">Free Platform</span>
+                            </a>
+                            <a href="https://www.sans.org" target="_blank" class="resource-item">
+                                <span class="resource-name">SANS Cyber Aces</span>
+                                <span class="resource-type">Free Courses</span>
+                            </a>
+                            <a href="https://www.coursera.org" target="_blank" class="resource-item">
+                                <span class="resource-name">Coursera</span>
+                                <span class="resource-type">Free Tracks</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Paid Courses -->
+                    <div class="resource-category">
+                        <div class="category-header">
+                            <div class="category-icon bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3>Premium Courses</h3>
+                        </div>
+                        <div class="resource-list">
+                            <a href="https://www.offensive-security.com" target="_blank" class="resource-item">
+                                <span class="resource-name">Offensive Security</span>
+                                <span class="resource-type">OSCP, OSCE</span>
+                            </a>
+                            <a href="https://www.sans.org" target="_blank" class="resource-item">
+                                <span class="resource-name">SANS Institute</span>
+                                <span class="resource-type">Professional Training</span>
+                            </a>
+                            <a href="https://www.elearnsecurity.com" target="_blank" class="resource-item">
+                                <span class="resource-name">eLearnSecurity</span>
+                                <span class="resource-type">Practical Labs</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Practice Labs -->
+                    <div class="resource-category">
+                        <div class="category-header">
+                            <div class="category-icon bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400">
+                                <i class="fas fa-flask"></i>
+                            </div>
+                            <h3>Practice Labs</h3>
+                        </div>
+                        <div class="resource-list">
+                            <a href="https://www.hackthebox.com" target="_blank" class="resource-item">
+                                <span class="resource-name">HackTheBox</span>
+                                <span class="resource-type">CTF Challenges</span>
+                            </a>
+                            <a href="https://www.vulnhub.com" target="_blank" class="resource-item">
+                                <span class="resource-name">VulnHub</span>
+                                <span class="resource-type">Vulnerable VMs</span>
+                            </a>
+                            <a href="https://www.tryhackme.com" target="_blank" class="resource-item">
+                                <span class="resource-name">TryHackMe</span>
+                                <span class="resource-type">Interactive Learning</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Books -->
+                    <div class="resource-category">
+                        <div class="category-header">
+                            <div class="category-icon bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>Books & Documentation</h3>
+                        </div>
+                        <div class="resource-list">
+                            <a href="#" class="resource-item">
+                                <span class="resource-name">The Web Application Hacker's Handbook</span>
+                                <span class="resource-type">Web Security</span>
+                            </a>
+                            <a href="#" class="resource-item">
+                                <span class="resource-name">Hacking: The Art of Exploitation</span>
+                                <span class="resource-type">Exploit Development</span>
+                            </a>
+                            <a href="#" class="resource-item">
+                                <span class="resource-name">The Art of Deception</span>
+                                <span class="resource-type">Social Engineering</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Tools -->
+                    <div class="resource-category">
+                        <div class="category-header">
+                            <div class="category-icon bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h3>Essential Tools</h3>
+                        </div>
+                        <div class="resource-list">
+                            <a href="https://www.wireshark.org" target="_blank" class="resource-item">
+                                <span class="resource-name">Wireshark</span>
+                                <span class="resource-type">Network Analysis</span>
+                            </a>
+                            <a href="https://www.metasploit.com" target="_blank" class="resource-item">
+                                <span class="resource-name">Metasploit</span>
+                                <span class="resource-type">Exploitation Framework</span>
+                            </a>
+                            <a href="https://www.nmap.org" target="_blank" class="resource-item">
+                                <span class="resource-name">Nmap</span>
+                                <span class="resource-type">Network Scanning</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Community -->
+                    <div class="resource-category">
+                        <div class="category-header">
+                            <div class="category-icon bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Community & Forums</h3>
+                        </div>
+                        <div class="resource-list">
+                            <a href="https://www.reddit.com/r/netsec" target="_blank" class="resource-item">
+                                <span class="resource-name">r/netsec</span>
+                                <span class="resource-type">Reddit Community</span>
+                            </a>
+                            <a href="https://www.security.stackexchange.com" target="_blank" class="resource-item">
+                                <span class="resource-name">Security Stack Exchange</span>
+                                <span class="resource-type">Q&A Platform</span>
+                            </a>
+                            <a href="https://www.owasp.org" target="_blank" class="resource-item">
+                                <span class="resource-name">OWASP</span>
+                                <span class="resource-type">Open Source Community</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="py-20 bg-white dark:bg-gray-900">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Professional Certifications</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Validate your skills with industry-recognized certifications. Each certification opens doors to new opportunities and higher salaries.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Entry Level -->
+                    <div class="cert-category">
+                        <div class="cert-header">
+                            <h3 class="text-xl font-semibold mb-2">Entry Level</h3>
+                            <p class="text-gray-600 dark:text-gray-400">Perfect for beginners starting their cybersecurity journey</p>
+                        </div>
+                        <div class="cert-list space-y-4">
+                            <div class="cert-item">
+                                <div class="cert-info">
+                                    <h4 class="font-semibold">CompTIA Security+</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Foundation security concepts</p>
+                                </div>
+                                <div class="cert-details">
+                                    <span class="cert-cost">$370</span>
+                                    <span class="cert-duration">3-6 months</span>
+                                </div>
+                            </div>
+                            <div class="cert-item">
+                                <div class="cert-info">
+                                    <h4 class="font-semibold">CompTIA Network+</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Networking fundamentals</p>
+                                </div>
+                                <div class="cert-details">
+                                    <span class="cert-cost">$338</span>
+                                    <span class="cert-duration">2-4 months</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Intermediate Level -->
+                    <div class="cert-category">
+                        <div class="cert-header">
+                            <h3 class="text-xl font-semibold mb-2">Intermediate</h3>
+                            <p class="text-gray-600 dark:text-gray-400">For professionals with some experience</p>
+                        </div>
+                        <div class="cert-list space-y-4">
+                            <div class="cert-item">
+                                <div class="cert-info">
+                                    <h4 class="font-semibold">OSCP (Offensive Security)</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Hands-on penetration testing</p>
+                                </div>
+                                <div class="cert-details">
+                                    <span class="cert-cost">$999</span>
+                                    <span class="cert-duration">3-6 months</span>
+                                </div>
+                            </div>
+                            <div class="cert-item">
+                                <div class="cert-info">
+                                    <h4 class="font-semibold">CEH (EC-Council)</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Ethical hacking methodology</p>
+                                </div>
+                                <div class="cert-details">
+                                    <span class="cert-cost">$1,199</span>
+                                    <span class="cert-duration">4-6 months</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Advanced Level -->
+                    <div class="cert-category">
+                        <div class="cert-header">
+                            <h3 class="text-xl font-semibold mb-2">Advanced</h3>
+                            <p class="text-gray-600 dark:text-gray-400">For senior security professionals</p>
+                        </div>
+                        <div class="cert-list space-y-4">
+                            <div class="cert-item">
+                                <div class="cert-info">
+                                    <h4 class="font-semibold">CISSP (ISC²)</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Information security leadership</p>
+                                </div>
+                                <div class="cert-details">
+                                    <span class="cert-cost">$699</span>
+                                    <span class="cert-duration">6-12 months</span>
+                                </div>
+                            </div>
+                            <div class="cert-item">
+                                <div class="cert-info">
+                                    <h4 class="font-semibold">SANS GIAC</h4>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">Specialized security tracks</p>
+                                </div>
+                                <div class="cert-details">
+                                    <span class="cert-cost">$1,000+</span>
+                                    <span class="cert-duration">3-6 months</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tools Section -->
+        <section id="tools" class="py-20 bg-gray-50 dark:bg-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Essential Cybersecurity Tools</h2>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+                        Master the tools that professionals use daily. From network analysis to vulnerability assessment, these tools are essential for every cybersecurity practitioner.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Network Analysis -->
+                    <div class="tool-category">
+                        <h3 class="tool-category-title">Network Analysis</h3>
+                        <div class="tool-list space-y-3">
+                            <div class="tool-item">
+                                <div class="tool-icon">
+                                    <i class="fas fa-network-wired"></i>
+                                </div>
+                                <div class="tool-info">
+                                    <h4>Wireshark</h4>
+                                    <p>Network protocol analyzer</p>
+                                </div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div class="tool-info">
+                                    <h4>Nmap</h4>
+                                    <p>Network discovery & security auditing</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vulnerability Assessment -->
+                    <div class="tool-category">
+                        <h3 class="tool-category-title">Vulnerability Assessment</h3>
+                        <div class="tool-list space-y-3">
+                            <div class="tool-item">
+                                <div class="tool-icon">
+                                    <i class="fas fa-bug"></i>
+                                </div>
+                                <div class="tool-info">
+                                    <h4>Nessus</h4>
+                                    <p>Vulnerability scanner</p>
+                                </div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <div class="tool-info">
+                                    <h4>OpenVAS</h4>
+                                    <p>Open source vulnerability scanner</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exploitation -->
+                    <div class="tool-category">
+                        <h3 class="tool-category-title">Exploitation</h3>
+                        <div class="tool-list space-y-3">
+                            <div class="tool-item">
+                                <div class="tool-icon">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <div class="tool-info">
+                                    <h4>Metasploit</h4>
+                                    <p>Penetration testing framework</p>
+                                </div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-icon">
+                                    <i class="fas fa-terminal"></i>
+                                </div>
+                                <div class="tool-info">
+                                    <h4>Burp Suite</h4>
+                                    <p>Web application security testing</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forensics -->
+                    <div class="tool-category">
+                        <h3 class="tool-category-title">Digital Forensics</h3>
+                        <div class="tool-list space-y-3">
+                            <div class="tool-item">
+                                <div class="tool-icon">
+                                    <i class="fas fa-search-plus"></i>
+                                </div>
+                                <div class="tool-info">
+                                    <h4>Autopsy</h4>
+                                    <p>Digital forensics platform</p>
+                                </div>
+                            </div>
+                            <div class="tool-item">
+                                <div class="tool-icon">
+                                    <i class="fas fa-hdd"></i>
+                                </div>
+                                <div class="tool-info">
+                                    <h4>FTK Imager</h4>
+                                    <p>Disk imaging & analysis</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-20 bg-gradient-to-r from-primary to-secondary">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Ready to Start Your Cybersecurity Journey?</h2>
+                <p class="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+                    Join thousands of professionals who have used our roadmap to advance their careers in cybersecurity.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="scrollToSection('roadmap')" class="btn-white">
+                        <i class="fas fa-road mr-2"></i>
+                        Explore Roadmap
+                    </button>
+                    <button onclick="scrollToSection('resources')" class="btn-outline-white">
+                        <i class="fas fa-book mr-2"></i>
+                        View Resources
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-r from-primary to-secondary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-white text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold">CyberSec Roadmap</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Your comprehensive guide to mastering cybersecurity. From beginner to expert, we've got you covered.
+                    </p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#roadmap" class="text-gray-400 hover:text-white transition-colors">Roadmap</a></li>
+                        <li><a href="#resources" class="text-gray-400 hover:text-white transition-colors">Resources</a></li>
+                        <li><a href="#certifications" class="text-gray-400 hover:text-white transition-colors">Certifications</a></li>
+                        <li><a href="#tools" class="text-gray-400 hover:text-white transition-colors">Tools</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Learning Paths</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Penetration Testing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Security Analysis</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Incident Response</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Digital Forensics</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Connect</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-discord text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 CyberSec Roadmap. All rights reserved. | 
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a> | 
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

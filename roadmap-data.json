@@ -1,0 +1,498 @@
+{
+  "roadmap": {
+    "stages": [
+      {
+        "id": "beginner",
+        "name": "Beginner",
+        "title": "Foundation & Fundamentals",
+        "description": "Build your cybersecurity foundation with essential concepts, networking basics, and fundamental tools.",
+        "badgeClass": "beginner",
+        "topics": [
+          {
+            "id": "networking",
+            "title": "Networking Fundamentals",
+            "description": "TCP/IP, OSI Model, Network Protocols",
+            "icon": "fas fa-network-wired",
+            "resources": [
+              {
+                "name": "CompTIA Network+",
+                "type": "certification",
+                "url": "https://www.comptia.org/certifications/network"
+              },
+              {
+                "name": "Wireshark",
+                "type": "tool",
+                "url": "https://www.wireshark.org"
+              }
+            ],
+            "estimatedTime": "2-3 months",
+            "difficulty": "beginner"
+          },
+          {
+            "id": "linux",
+            "title": "Linux Essentials",
+            "description": "Command Line, File System, Permissions",
+            "icon": "fab fa-linux",
+            "resources": [
+              {
+                "name": "Linux Academy",
+                "type": "course",
+                "url": "https://linuxacademy.com"
+              },
+              {
+                "name": "Kali Linux",
+                "type": "distribution",
+                "url": "https://www.kali.org"
+              }
+            ],
+            "estimatedTime": "1-2 months",
+            "difficulty": "beginner"
+          },
+          {
+            "id": "programming",
+            "title": "Programming Basics",
+            "description": "Python, Bash Scripting, Web Technologies",
+            "icon": "fas fa-code",
+            "resources": [
+              {
+                "name": "Python.org",
+                "type": "course",
+                "url": "https://www.python.org"
+              },
+              {
+                "name": "Codecademy",
+                "type": "platform",
+                "url": "https://www.codecademy.com"
+              }
+            ],
+            "estimatedTime": "3-4 months",
+            "difficulty": "beginner"
+          },
+          {
+            "id": "security-concepts",
+            "title": "Security Concepts",
+            "description": "CIA Triad, Threat Models, Basic Cryptography",
+            "icon": "fas fa-lock",
+            "resources": [
+              {
+                "name": "CompTIA Security+",
+                "type": "certification",
+                "url": "https://www.comptia.org/certifications/security"
+              },
+              {
+                "name": "OWASP",
+                "type": "resource",
+                "url": "https://owasp.org"
+              }
+            ],
+            "estimatedTime": "2-3 months",
+            "difficulty": "beginner"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "name": "Intermediate",
+        "title": "Specialization & Advanced Tools",
+        "description": "Choose your specialization and master advanced tools, techniques, and methodologies.",
+        "badgeClass": "intermediate",
+        "topics": [
+          {
+            "id": "penetration-testing",
+            "title": "Penetration Testing",
+            "description": "Vulnerability Assessment, Exploitation, Reporting",
+            "icon": "fas fa-bug",
+            "resources": [
+              {
+                "name": "OSCP",
+                "type": "certification",
+                "url": "https://www.offensive-security.com/pwk-oscp/"
+              },
+              {
+                "name": "Metasploit",
+                "type": "tool",
+                "url": "https://www.metasploit.com"
+              }
+            ],
+            "estimatedTime": "6-12 months",
+            "difficulty": "intermediate"
+          },
+          {
+            "id": "incident-response",
+            "title": "Incident Response",
+            "description": "Detection, Analysis, Containment, Recovery",
+            "icon": "fas fa-exclamation-triangle",
+            "resources": [
+              {
+                "name": "SANS FOR508",
+                "type": "course",
+                "url": "https://www.sans.org/courses/advanced-incident-response-threat-hunting-training/"
+              },
+              {
+                "name": "Splunk",
+                "type": "tool",
+                "url": "https://www.splunk.com"
+              }
+            ],
+            "estimatedTime": "4-6 months",
+            "difficulty": "intermediate"
+          },
+          {
+            "id": "forensics",
+            "title": "Digital Forensics",
+            "description": "Evidence Collection, Analysis, Chain of Custody",
+            "icon": "fas fa-search-plus",
+            "resources": [
+              {
+                "name": "GCFE",
+                "type": "certification",
+                "url": "https://www.giac.org/certifications/forensics-examiner-gcfe/"
+              },
+              {
+                "name": "Autopsy",
+                "type": "tool",
+                "url": "https://www.autopsy.com"
+              }
+            ],
+            "estimatedTime": "6-8 months",
+            "difficulty": "intermediate"
+          },
+          {
+            "id": "malware-analysis",
+            "title": "Malware Analysis",
+            "description": "Static Analysis, Dynamic Analysis, Reverse Engineering",
+            "icon": "fas fa-virus-slash",
+            "resources": [
+              {
+                "name": "GREM",
+                "type": "certification",
+                "url": "https://www.giac.org/certifications/reverse-engineering-malware-grem/"
+              },
+              {
+                "name": "IDA Pro",
+                "type": "tool",
+                "url": "https://hex-rays.com/ida-pro/"
+              }
+            ],
+            "estimatedTime": "8-12 months",
+            "difficulty": "intermediate"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "name": "Advanced",
+        "title": "Expert Level & Leadership",
+        "description": "Master advanced techniques, lead security teams, and contribute to the cybersecurity community.",
+        "badgeClass": "advanced",
+        "topics": [
+          {
+            "id": "red-teaming",
+            "title": "Red Teaming",
+            "description": "Advanced Adversary Simulation, Social Engineering",
+            "icon": "fas fa-chess-king",
+            "resources": [
+              {
+                "name": "CRTO",
+                "type": "certification",
+                "url": "https://certification.zeropointsecurity.co.uk/zero-point-security-certified-red-team-operator"
+              },
+              {
+                "name": "Cobalt Strike",
+                "type": "tool",
+                "url": "https://www.cobaltstrike.com"
+              }
+            ],
+            "estimatedTime": "12-18 months",
+            "difficulty": "advanced"
+          },
+          {
+            "id": "threat-hunting",
+            "title": "Threat Hunting",
+            "description": "Proactive Threat Detection, Intelligence Analysis",
+            "icon": "fas fa-search",
+            "resources": [
+              {
+                "name": "SANS FOR578",
+                "type": "course",
+                "url": "https://www.sans.org/courses/cyber-threat-intelligence-training-course/"
+              },
+              {
+                "name": "MISP",
+                "type": "tool",
+                "url": "https://www.misp-project.org"
+              }
+            ],
+            "estimatedTime": "6-12 months",
+            "difficulty": "advanced"
+          },
+          {
+            "id": "security-architecture",
+            "title": "Security Architecture",
+            "description": "Zero Trust, Defense in Depth, Risk Management",
+            "icon": "fas fa-building",
+            "resources": [
+              {
+                "name": "SABSA",
+                "type": "framework",
+                "url": "https://sabsa.org"
+              },
+              {
+                "name": "TOGAF",
+                "type": "framework",
+                "url": "https://www.opengroup.org/togaf"
+              }
+            ],
+            "estimatedTime": "12-24 months",
+            "difficulty": "advanced"
+          },
+          {
+            "id": "research",
+            "title": "Security Research",
+            "description": "Vulnerability Research, Exploit Development",
+            "icon": "fas fa-microscope",
+            "resources": [
+              {
+                "name": "Bug Bounty",
+                "type": "program",
+                "url": "https://bugcrowd.com"
+              },
+              {
+                "name": "CVE Database",
+                "type": "resource",
+                "url": "https://cve.mitre.org"
+              }
+            ],
+            "estimatedTime": "Ongoing",
+            "difficulty": "advanced"
+          }
+        ]
+      }
+    ]
+  },
+  "resources": {
+    "categories": [
+      {
+        "id": "free-courses",
+        "name": "Free Courses",
+        "icon": "fas fa-graduation-cap",
+        "color": "green",
+        "items": [
+          {
+            "name": "Cybrary",
+            "type": "Free Platform",
+            "url": "https://www.cybrary.it",
+            "description": "Free cybersecurity learning platform"
+          },
+          {
+            "name": "SANS Cyber Aces",
+            "type": "Free Courses",
+            "url": "https://www.sans.org",
+            "description": "Free cybersecurity courses"
+          },
+          {
+            "name": "Coursera",
+            "type": "Free Tracks",
+            "url": "https://www.coursera.org",
+            "description": "Free cybersecurity tracks"
+          }
+        ]
+      },
+      {
+        "id": "premium-courses",
+        "name": "Premium Courses",
+        "icon": "fas fa-star",
+        "color": "blue",
+        "items": [
+          {
+            "name": "Offensive Security",
+            "type": "OSCP, OSCE",
+            "url": "https://www.offensive-security.com",
+            "description": "Professional penetration testing courses"
+          },
+          {
+            "name": "SANS Institute",
+            "type": "Professional Training",
+            "url": "https://www.sans.org",
+            "description": "Professional security training"
+          },
+          {
+            "name": "eLearnSecurity",
+            "type": "Practical Labs",
+            "url": "https://www.elearnsecurity.com",
+            "description": "Practical security labs"
+          }
+        ]
+      },
+      {
+        "id": "practice-labs",
+        "name": "Practice Labs",
+        "icon": "fas fa-flask",
+        "color": "purple",
+        "items": [
+          {
+            "name": "HackTheBox",
+            "type": "CTF Challenges",
+            "url": "https://www.hackthebox.com",
+            "description": "Capture the flag challenges and labs"
+          },
+          {
+            "name": "VulnHub",
+            "type": "Vulnerable VMs",
+            "url": "https://www.vulnhub.com",
+            "description": "Vulnerable virtual machines for practice"
+          },
+          {
+            "name": "TryHackMe",
+            "type": "Interactive Learning",
+            "url": "https://www.tryhackme.com",
+            "description": "Interactive learning platform"
+          }
+        ]
+      }
+    ]
+  },
+  "certifications": {
+    "levels": [
+      {
+        "id": "entry",
+        "name": "Entry Level",
+        "description": "Perfect for beginners starting their cybersecurity journey",
+        "certs": [
+          {
+            "name": "CompTIA Security+",
+            "description": "Foundation security concepts",
+            "cost": "$370",
+            "duration": "3-6 months",
+            "url": "https://www.comptia.org/certifications/security"
+          },
+          {
+            "name": "CompTIA Network+",
+            "description": "Networking fundamentals",
+            "cost": "$338",
+            "duration": "2-4 months",
+            "url": "https://www.comptia.org/certifications/network"
+          }
+        ]
+      },
+      {
+        "id": "intermediate",
+        "name": "Intermediate",
+        "description": "For professionals with some experience",
+        "certs": [
+          {
+            "name": "OSCP (Offensive Security)",
+            "description": "Hands-on penetration testing",
+            "cost": "$999",
+            "duration": "3-6 months",
+            "url": "https://www.offensive-security.com/pwk-oscp/"
+          },
+          {
+            "name": "CEH (EC-Council)",
+            "description": "Ethical hacking methodology",
+            "cost": "$1,199",
+            "duration": "4-6 months",
+            "url": "https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/"
+          }
+        ]
+      },
+      {
+        "id": "advanced",
+        "name": "Advanced",
+        "description": "For senior security professionals",
+        "certs": [
+          {
+            "name": "CISSP (ISC²)",
+            "description": "Information security leadership",
+            "cost": "$699",
+            "duration": "6-12 months",
+            "url": "https://www.isc2.org/certifications/cissp"
+          },
+          {
+            "name": "SANS GIAC",
+            "description": "Specialized security tracks",
+            "cost": "$1,000+",
+            "duration": "3-6 months",
+            "url": "https://www.giac.org"
+          }
+        ]
+      }
+    ]
+  },
+  "tools": {
+    "categories": [
+      {
+        "id": "network-analysis",
+        "name": "Network Analysis",
+        "items": [
+          {
+            "name": "Wireshark",
+            "description": "Network protocol analyzer",
+            "url": "https://www.wireshark.org",
+            "type": "free"
+          },
+          {
+            "name": "Nmap",
+            "description": "Network discovery & security auditing",
+            "url": "https://www.nmap.org",
+            "type": "free"
+          }
+        ]
+      },
+      {
+        "id": "vulnerability-assessment",
+        "name": "Vulnerability Assessment",
+        "items": [
+          {
+            "name": "Nessus",
+            "description": "Vulnerability scanner",
+            "url": "https://www.tenable.com/products/nessus",
+            "type": "premium"
+          },
+          {
+            "name": "OpenVAS",
+            "description": "Open source vulnerability scanner",
+            "url": "https://www.openvas.org",
+            "type": "free"
+          }
+        ]
+      },
+      {
+        "id": "exploitation",
+        "name": "Exploitation",
+        "items": [
+          {
+            "name": "Metasploit",
+            "description": "Penetration testing framework",
+            "url": "https://www.metasploit.com",
+            "type": "free"
+          },
+          {
+            "name": "Burp Suite",
+            "description": "Web application security testing",
+            "url": "https://portswigger.net/burp",
+            "type": "premium"
+          }
+        ]
+      },
+      {
+        "id": "forensics",
+        "name": "Digital Forensics",
+        "items": [
+          {
+            "name": "Autopsy",
+            "description": "Digital forensics platform",
+            "url": "https://www.autopsy.com",
+            "type": "free"
+          },
+          {
+            "name": "FTK Imager",
+            "description": "Disk imaging & analysis",
+            "url": "https://www.exterro.com/ftk-imager",
+            "type": "free"
+          }
+        ]
+      }
+    ]
+  }
+}
